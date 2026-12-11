@@ -20,6 +20,7 @@ Click into the folders to view the specific artifacts:
 *   **[03-ssp](./03-ssp):** The System Security Plan detailing control implementation.
 *   **[04-sia](./04-sia):** A mock Security Impact Analysis for a proposed system change.
 *   **[05-screenshots](./05-screenshots):** General visual evidence (e.g., WAF block pages).
+*   **[GLOSSARY.md](./GLOSSARY.md):** A list of acronyms and technical terms used in this portfolio.
 
 ## 🧪 Testing Methodology
 Simulated attacks (SQL Injection and XSS) were launched against the application to verify that the WAF, Network IDS, and Host IDS were correctly logging and alerting on malicious activity.
