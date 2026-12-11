@@ -34,6 +34,8 @@ To test the monitoring capabilities of the enclave, the ISSO executed the follow
 *   **Narrative:** The system utilizes a Host-Based Intrusion Detection System (Wazuh) for continuous monitoring of web server logs. During security testing, a SQL injection attempt was made against the application. The web server (Nginx) generated an HTTP 500 error, which triggered Wazuh Rule 31120. Wazuh's rule engine successfully categorized the event under groups related to 'web' and 'accesslog', and cross-referenced the event to NIST 800-53 compliance controls. 
 *   *Note:* A network visibility gap exists due to TLS encryption and the Cloudflare CDN; therefore, reliance is placed on host-based logging for application-layer visibility on this asset.
 
+*   During assessment, the target application resolved to an IPv6 address belonging to Cloudflare. A network hunt using the query destination.ip:"2606:4700:20::681a:df2" returned zero results, confirming a visibility gap in the sensor's ability to monitor external IPv6 traffic. Consequently, the system relies entirely on Host-Based IDS (Wazuh) for application-layer auditing. This gap is tracked in POA&M ID 004.
+
 ### AU-2: Audit Events
 *   **Implementation Status:** Implemented
 *   **Narrative:** The system utilizes Wazuh to collect and analyze operating system and web server logs. The Nginx web server generates access and error logs, which are immediately captured by the Wazuh agent on the `jump` server and escalated as alerts. This confirms that audit events are being generated, centralized, and retained for analysis in accordance with DoD requirements.
