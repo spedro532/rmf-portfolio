@@ -24,4 +24,12 @@ Click into the folders to view the specific artifacts:
 ## 🧪 Testing Methodology
 Simulated attacks (SQL Injection and XSS) were launched against the application to verify that the WAF, Network IDS, and Host IDS were correctly logging and alerting on malicious activity.
 
+## 🔍 Incident Analysis Summary (Simulated)
+A SQL injection attack (`' OR 1=1 --`) was launched against the Juice Shop login form. The following evidence chain demonstrates the detection capabilities and limitations of the environment:
+
+1.  **Boundary Defense:** The Cloudflare WAF successfully intercepted the payload and returned an HTTP 403 Forbidden error (See `01-scan-evidence/cloudflare-waf-block.png`).
+2.  **Network Visibility:** Security Onion was unable to capture the traffic due to the Cloudflare CDN and IPv6 routing, revealing a monitoring gap (See `01-scan-evidence/security-onion-visibility-gap.png`).
+3.  **Host Detection:** Despite the network blind spot, the Wazuh Host-Based IDS successfully detected the resulting Nginx 500 error on the backend `jump` server (See `01-scan-evidence/wazuh-web-alerts-export.csv`).
+4.  **Vulnerability Management:** A Wazuh vulnerability scan of the `jump` server revealed 30 Critical and 874 High severity CVEs, which were logged in the POA&M for remediation (See `01-scan-evidence/wazuh-vulnerability-dashboard-jump.png`).
+   
 *Disclaimer: All testing was conducted in a controlled, sandboxed training environment.*
